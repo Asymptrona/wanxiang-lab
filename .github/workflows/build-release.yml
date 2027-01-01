@@ -34,13 +34,11 @@ jobs:
           $len = (Get-Item 'app.html').Length
           if ($len -lt 10000000) { throw "app.html too small: $len" }
           Write-Output "Downloaded app.html: $len bytes"
-          if (-not (Test-Path 'assets/icon-source.png')) {
-            New-Item -ItemType Directory -Force -Path 'assets' | Out-Null
-            Invoke-WebRequest -Uri 'https://aka.doubaocdn.com/s/Vn0bYVPVvU' -OutFile 'assets/icon-source.png' -UseBasicParsing -TimeoutSec 180
-            $isize = (Get-Item 'assets/icon-source.png').Length
-            if ($isize -lt 100000) { throw "icon source too small: $isize" }
-            Write-Output "Downloaded icon master: $isize bytes"
-          }
+          New-Item -ItemType Directory -Force -Path 'assets' | Out-Null
+          Invoke-WebRequest -Uri 'https://aka.doubaocdn.com/s/b6ET4QBvAZ' -OutFile 'assets/icon-source.png' -UseBasicParsing -TimeoutSec 180
+          $isize = (Get-Item 'assets/icon-source.png').Length
+          if ($isize -lt 100000) { throw "icon source too small: $isize" }
+          Write-Output "Downloaded icon master: $isize bytes"
           python -m pip install --quiet pillow
           python scripts/make_icon.py
 
