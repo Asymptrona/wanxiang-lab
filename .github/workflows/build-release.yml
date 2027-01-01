@@ -50,7 +50,20 @@ jobs:
           ELECTRON_MIRROR: https://npmmirror.com/mirrors/electron/
           ELECTRON_BUILDER_BINARIES_MIRROR: https://npmmirror.com/mirrors/electron-builder-binaries/
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        run: npm run dist
+        run: |
+          $ErrorActionPreference = 'Continue'
+          npm run dist *>&1 | Tee-Object -FilePath build.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            $tail = (Get-Content build.log -Tail 80 -Raw)
+            $tail = $tail -replace "`r", '' -replace "`n", '%0A'
+            Write-Output "::error title=Build failed::$tail"
+            exit $code
+          }
+
+      - name: Show build artifacts
+        shell: pwsh
+        run: Get-ChildItem dist | Select-Object Name,Length
 
       - name: Publish GitHub Release
         shell: pwsh
