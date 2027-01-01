@@ -7,7 +7,6 @@
 | 文件 | 说明 |
 |---|---|
 | `WanxiangLab-Setup-1.0.0-x64.exe` | Windows 安装版：可选安装目录，创建桌面与开始菜单快捷方式 |
-| `WanxiangLab-Portable-1.0.0-x64.exe` | 免安装便携版，双击直接启动 |
 
 ## 说明
 
