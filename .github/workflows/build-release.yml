@@ -52,7 +52,7 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: |
           $ErrorActionPreference = 'Continue'
-          npx electron-builder --win nsis *>&1 | Tee-Object -FilePath build.log
+          npx electron-builder --win nsis --publish never *>&1 | Tee-Object -FilePath build.log
           $code = $LASTEXITCODE
           if ($code -ne 0) { exit $code }
 
