@@ -54,18 +54,15 @@ jobs:
           $ErrorActionPreference = 'Continue'
           npx electron-builder --win nsis *>&1 | Tee-Object -FilePath build.log
           $code = $LASTEXITCODE
-          if ($code -ne 0) {
-            $tail = (Get-Content build.log -Tail 60 -Raw)
-            $tail = $tail -replace "`r", '' -replace "`n", '%0A'
-            Write-Output "::error title=Build failed::$tail"
-            exit $code
-          }
+          if ($code -ne 0) { exit $code }
 
       - name: Show build artifacts
+        if: success()
         shell: pwsh
         run: Get-ChildItem dist | Select-Object Name,Length
 
       - name: Publish GitHub Release
+        if: success()
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -80,3 +77,16 @@ jobs:
           } else {
             gh release upload v1.0.0 $setup --repo $repo --clobber
           }
+
+      - name: Save failure log
+        if: failure()
+        shell: pwsh
+        run: |
+          if (-not (Test-Path build.log)) { 'build.log missing' | Out-File build.log -Encoding utf8 }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B ci-logs
+          Copy-Item build.log ci-build-error.log -Force
+          git add ci-build-error.log
+          git commit -m 'ci: capture build failure log [skip ci]'
+          git push origin HEAD:ci-logs --force
