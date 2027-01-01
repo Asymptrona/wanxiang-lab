@@ -1,0 +1,69 @@
+{
+  "name": "wanxiang-lab",
+  "productName": "万象实验室",
+  "version": "1.0.0",
+  "description": "万象实验室 · Pantheon Lab 桌面版",
+  "main": "main.js",
+  "author": "万象实验室",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.wanxianglab.pantheon",
+    "productName": "万象实验室",
+    "copyright": "Copyright © 2026 万象实验室",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "app.html",
+      "assets/**/*",
+      "icons/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "WanxiangLab-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "万象实验室",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "WanxiangLab-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "WanxiangLab-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}
