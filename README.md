@@ -1,3 +1,5 @@
+![万象实验室应用图标](assets/icon.png)
+
 # 万象实验室 · Pantheon Lab 桌面版
 
 《万象实验室》单文件科学实验与公式知识库的 Windows 桌面封装。
