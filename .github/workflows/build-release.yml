@@ -82,11 +82,14 @@ jobs:
         if: failure()
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           if (-not (Test-Path build.log)) { 'build.log missing' | Out-File build.log -Encoding utf8 }
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -B ci-logs
           Copy-Item build.log ci-build-error.log -Force
-          git add ci-build-error.log
+          git add -f ci-build-error.log
           git commit -m 'ci: capture build failure log [skip ci]'
+          if ($LASTEXITCODE -ne 0) { throw 'git commit failed' }
           git push origin HEAD:ci-logs --force
+          if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
