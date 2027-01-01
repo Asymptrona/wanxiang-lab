@@ -6,6 +6,7 @@ on:
     paths:
       - 'main.js'
       - 'package.json'
+      - 'README.md'
       - 'RELEASE_NOTES.md'
       - 'scripts/**'
       - '.github/workflows/build-release.yml'
